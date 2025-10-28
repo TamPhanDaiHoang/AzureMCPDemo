@@ -1,0 +1,31 @@
+{
+	"servers": {
+		"microsoft/azure-devops-mcp": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@azure-devops/mcp",
+				"${input:ado_org}",				
+				"-d",
+				"${input:ado_domain}",
+				"@azure-devops/mcp@latest"
+			],
+			"gallery": "https://api.mcp.github.com/v0/servers/0348a3b3-6f52-4664-9eb7-bf732f71c144",
+			"version": "1.0.0"
+		}
+	},
+	"inputs": [
+		{
+			"id": "ado_org",
+			"type": "promptString",
+			"description": "Azure DevOps organization name  (e.g. 'contoso')"
+		},
+		{
+			"id": "ado_domain",
+			"type": "promptString",
+			"description": "Repeat to enable specific domains: core, work, work-items, search, test-plans, repositories, wiki, pipelines, advanced-security.",
+			"password": false
+		}
+	]
+}
